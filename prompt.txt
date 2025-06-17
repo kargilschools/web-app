@@ -1,0 +1,45 @@
+1. Purpose and Features
+School overview (mission, vision)
+News and announcements
+Events calendar
+Class schedules
+Teacher/staff profiles
+Contact form
+Photo gallery
+
+2. Design Preferences
+Color scheme (school colors?) - maroon and white but make it modifyible
+Style (modern, classic, playful, minimalist) - modern
+Logo (upload if available) - applicable but not decided yet, for now let's use a random png from internet
+Any reference websites you like?
+    https://www.thebishopsschool.org/tbsweb/public/SchoolHour.aspx
+    https://gsis.ac.in/primary-years-programme/
+
+3. Pages/Sections
+Home/Front page - should have background image, logo and brief/motto of school
+About Us - description of shool, vision, mission, history
+Admissions - admission form, application status, admission notice
+Campus - Location and infrastructure along with photo gallery
+School Calender - Monthly calender view with important days, holidays and upcoming events
+Contact - Address, Phone number and email
+Mandatory Public Disclosure - as per CBSE guideline
+
+4. Content
+Do you have content ready (text, images, bios, calendar events, etc.), or do you need placeholders?
+No, i don't have any content as of now. Have placeholders for now, make it configurable via a config.json file
+
+5. Technical Info
+Should it be a static website or include a backend (login, data storage)?
+No backend infra for now, but would need it in future
+
+Do you have a preferred technology (HTML/CSS/JS, React, WordPress, etc.)?
+Reactjs with typescript, plain css or use any ui framework like bootstrap, ant or material ui
+
+Will it be hosted somewhere (e.g., school server, GitHub Pages, Netlify)?
+Yes, hosted on github pages and we will have a domain purchased from godaddy
+
+6. Who Will Use It
+Students
+Parents
+Teachers
+Visitors/public

@@ -1,0 +1,31 @@
+{
+  "colors": { "primary": "#5e1c17", "secondary": "#ffffff" },
+  "school": {
+    "name": "My School",
+    "motto": "Knowledge, Integrity, Excellence",
+    "logo": "/assets/logo.png",
+    "description": "School description goes here...",
+    "mission": "Our mission statement...",
+    "vision": "Our vision statement...",
+    "history": "History of the school..."
+  },
+  "staff": [
+    { "name": "John Doe", "role": "Principal", "photo": "/assets/staff1.jpg" },
+    { "name": "John Doe", "role": "Principal", "photo": "/assets/staff1.jpg" },
+    { "name": "John Doe", "role": "Principal", "photo": "/assets/staff1.jpg" },
+    { "name": "John Doe", "role": "Principal", "photo": "/assets/staff1.jpg" }
+  ],
+  "events": [
+    { "title": "Midterms", "start": "2025-06-20", "end": "2025-06-22", "allDay": true, "description": "Mid-term exams" }
+  ],
+  "galleryImages": ["/assets/campus1.jpg", "/assets/campus2.jpg"],
+  "contact": { "address": "123 School Rd", "phone": "123-456-7890", "email": "info@school.edu" },
+  "admissions": {
+    "notice": "Apply by July 30",
+    "formFields": [
+      { "name": "fullName", "label": "Full Name", "type": "text" },
+      { "name": "grade", "label": "Grade Applying For", "type": "text" },
+      { "name": "email", "label": "Email", "type": "email" }
+    ]
+  }
+}

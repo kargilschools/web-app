@@ -9,14 +9,19 @@ interface Staff {
 }
 
 const StaffCards: React.FC<{ staff: Staff[] }> = ({ staff }) => (
-  <Row>
-    {staff.map((s, i) => (
-      <Col xs={12} md={4} key={i} className="mb-3">
-        <Card>
-          <Card.Img variant="top" src={s.photo} />
+  <Row className="g-4">
+    {staff.map((member) => (
+      <Col xs={12} md={6} lg={4} key={member.name}>
+        <Card className="staff-card h-100 text-center">
+          <div className="staff-card__avatar">
+            <img
+              src={member.photo.startsWith('http') ? member.photo : `${process.env.PUBLIC_URL}${member.photo}`}
+              alt={member.name}
+            />
+          </div>
           <Card.Body>
-            <Card.Title>{s.name}</Card.Title>
-            <Card.Text>{s.role}</Card.Text>
+            <Card.Title>{member.name}</Card.Title>
+            <Card.Text className="text-muted">{member.role}</Card.Text>
           </Card.Body>
         </Card>
       </Col>

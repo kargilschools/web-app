@@ -1,27 +1,52 @@
 {
   "colors": { "primary": "#5e1c17", "secondary": "#ffffff" },
   "school": {
-    "name": "My School",
+    "name": "Kargil International School",
     "motto": "Knowledge, Integrity, Excellence",
     "logo": "/assets/logo.png",
-    "description": "School description goes here...",
-    "mission": "Our mission statement...",
-    "vision": "Our vision statement...",
-    "history": "History of the school..."
+    "description": "Kargil International School is an emerging educational institution dedicated to creating a safe, nurturing, and intellectually stimulating environment for children in Vaishali district. The school campus includes a certified G+2 main academic block with strong structural integrity, fire-safe classrooms and premises verified by the District Fire Office, hygienically maintained sanitation facilities, and tested safe drinking water systems. This learner-friendly campus supports modern pedagogy, extracurricular activities, and holistic development while blending values-based education, innovation, and community upliftment.",
+    "descriptionHighlights": [
+      "A certified G+2 main academic block with strong structural integrity.",
+      "Fire-safe classrooms, corridors, and premises verified by the District Fire Office.",
+      "Hygienically maintained sanitation facilities for every wing of the campus.",
+      "Tested, safe drinking water systems to protect student and staff health.",
+      "A learner-friendly campus that supports modern pedagogy and holistic growth."
+    ],
+    "mission": "Our mission is to provide quality, inclusive, and value-based education that nurtures intellectual curiosity, creativity, and character; ensure a safe, secure, and healthy campus backed by certified infrastructure, fire safety, and hygienic water and sanitation systems; empower students with the skills, confidence, and resilience required to excel in academics, leadership, and life; foster compassion, discipline, and integrity that reflect service and national responsibility; and serve the local community by becoming a center for educational excellence and social development.",
+    "missionPoints": [
+      "Provide quality, inclusive, and value-based education that nurtures intellectual curiosity, creativity, and character.",
+      "Ensure a safe, secure, and healthy campus backed by certified infrastructure, fire safety, and hygienic water and sanitation systems.",
+      "Empower students with the skills, confidence, and resilience required to excel in academics, leadership, and life.",
+      "Foster a culture of compassion, discipline, and integrity that reflects service and national responsibility.",
+      "Serve the local community by becoming a center for educational excellence and social development."
+    ],
+    "vision": "We envision Kargil International School as a premier institution in Vaishali that sets new benchmarks for safety, academic quality, and holistic development; a school where every child becomes a confident, responsible, and ethical global citizen; a learning environment driven by innovation, curiosity, digital literacy, and critical thinking; a campus that evolves through continuous improvement in infrastructure, technology, pedagogy, and student wellbeing; and a symbol of progress, opportunity, and empowerment for the communities it serves.",
+    "visionPoints": [
+      "A premier institution in Vaishali that sets new benchmarks for safety, academic quality, and holistic development.",
+      "A school where every child grows into a confident, responsible, and ethical global citizen.",
+      "A learning environment driven by innovation, curiosity, digital literacy, and critical thinking.",
+      "A campus that evolves through continuous improvement in infrastructure, technology, pedagogy, and student wellbeing.",
+      "A symbol of progress, opportunity, and empowerment for the families and communities it serves."
+    ],
+    "history": "Established by Shri. Mahendra Jha Educational and Charitable Trust, the school grew from a neighborhood initiative into a modern campus with certified buildings, upgraded utilities, and a commitment to community upliftment, steadily expanding its programs to serve families across Vaishali district."
   },
   "staff": [
-    { "name": "John Doe", "role": "Principal", "photo": "/assets/staff1.jpg" },
-    { "name": "John Doe", "role": "Principal", "photo": "/assets/staff1.jpg" },
-    { "name": "John Doe", "role": "Principal", "photo": "/assets/staff1.jpg" },
-    { "name": "John Doe", "role": "Principal", "photo": "/assets/staff1.jpg" }
+    { "name": "Ankit Jha", "role": "Principal", "photo": "/assets/staff1.jpg" },
+    { "name": "Bipin Rai", "role": "Adminstration", "photo": "/assets/staff1.jpg" }
   ],
   "events": [
     { "title": "Midterms", "start": "2025-06-20", "end": "2025-06-22", "allDay": true, "description": "Mid-term exams" }
   ],
   "galleryImages": ["/assets/campus1.jpg", "/assets/campus2.jpg"],
-  "contact": { "address": "123 School Rd", "phone": "123-456-7890", "email": "info@school.edu" },
+  "contact": {
+    "address1": "MALAHI AKBAR PO+PS SARAI",
+    "address2": "DISTRICT VAISHALI, BIHAR",
+    "address3": "PIN: 844125",
+    "phone": "+91-8797203259",
+    "email": "ankit.jha@kargilschools.com"
+  },
   "admissions": {
-    "notice": "Apply by July 30",
+    "notice": "Apply by March 2026",
     "formFields": [
       { "name": "fullName", "label": "Full Name", "type": "text" },
       { "name": "grade", "label": "Grade Applying For", "type": "text" },

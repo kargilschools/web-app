@@ -3,64 +3,113 @@ import { Nav, Navbar, Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import config from '../config.json';
 
-const Layout: React.FC<{children: React.ReactNode}> = ({ children }) => (
-  <div className="d-flex flex-column min-vh-100">
-    <Navbar bg="light" expand="lg" style={{ backgroundColor: config.colors.primary }}>
-      <Container>
-        <Navbar.Brand as={Link} to="/">
-          <img src={config.school.logo} alt="logo" height="40" />
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="me-auto">
-            <Nav.Link as={Link} to="/about">About</Nav.Link>
-            <Nav.Link as={Link} to="/admissions">Admissions</Nav.Link>
-            <Nav.Link as={Link} to="/campus">Campus</Nav.Link>
-            <Nav.Link as={Link} to="/calendar">Calendar</Nav.Link>
-            <Nav.Link as={Link} to="/disclosure">Disclosure</Nav.Link>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+const navLinks = [
+  { path: '/about', label: 'About' },
+  { path: '/admissions', label: 'Admissions' },
+  { path: '/campus', label: 'Campus' },
+  { path: '/calendar', label: 'Calendar' },
+  { path: '/disclosure', label: 'Mandatory Public Disclosure' },
+];
 
-    <main className="flex-grow-1">
-      {children}
-    </main>
+const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const descriptionHighlights = config.school.descriptionHighlights ?? [];
 
-    <footer className="text-white pt-5 pb-3" style={{ backgroundColor: '#222' }}>
-      <Container>
-        <Row>
-          <Col md={4} className="mb-4">
-            <img src={config.school.logo} alt="logo" height="60" className="mb-2" />
-            <p className="small">
-              The school is equipped with large buildings consisting of 75 well-ventilated classrooms, 3 science laboratories, 2 assembly halls, 2 libraries and a dining room which seats about 250 children.
-            </p>
-          </Col>
-          <Col md={4} className="mb-4">
-            <h5>Useful Links</h5>
-            <ul className="list-unstyled small">
-              <li><Link to="/about" className="text-white text-decoration-none">About</Link></li>
-              <li><Link to="/admissions" className="text-white text-decoration-none">Admissions</Link></li>
-              <li><Link to="/calendar" className="text-white text-decoration-none">Calendar</Link></li>
-              <li><Link to="/disclosure" className="text-white text-decoration-none">Disclosure</Link></li>
-            </ul>
-          </Col>
-          <Col md={4}>
-            <h5>Contact Us</h5>
-            <p className="small">
-              <strong>{config.school.name}</strong><br />
-              {config.contact.address}<br />
-              Phone: {config.contact.phone}<br />
-              Email: <a href={`mailto:${config.contact.email}`} className="text-white">{config.contact.email}</a>
-            </p>
-          </Col>
-        </Row>
-        <div className="text-center border-top pt-3 mt-3 small">
-          © {new Date().getFullYear()} {config.school.name}
+  return (
+    <div className="d-flex flex-column min-vh-100">
+      <header className="site-header">
+        <div className="site-topbar">
+          <Container className="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <small className="text-white-50">
+              Certified safe campus • Transparent governance • Inclusive education for Vaishali
+            </small>
+            <div className="d-flex flex-wrap gap-3 site-topbar__contacts">
+              <a href={`tel:${config.contact.phone}`}>Call: {config.contact.phone}</a>
+            </div>
+          </Container>
         </div>
-      </Container>
-    </footer>
-  </div>
-);
+        <Navbar expand="lg" variant="dark" className="site-navbar">
+          <Container>
+            <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-3">
+              <img src={config.school.logo} alt="logo" height="48" />
+              <div>
+                <div className="brand-name">{config.school.name}</div>
+                <small className="brand-motto">{config.school.motto}</small>
+              </div>
+            </Navbar.Brand>
+            <Navbar.Toggle aria-controls="primary-nav" />
+            <Navbar.Collapse id="primary-nav" className="site-navbar__collapse">
+              <Nav className="ms-auto align-items-lg-center site-nav">
+                {navLinks.map((link) => (
+                  <Nav.Link as={Link} to={link.path} key={link.path} className="site-nav-link">
+                    {link.label}
+                  </Nav.Link>
+                ))}
+                <Link to="/admissions" className="btn btn-gradient ms-lg-3">
+                  Apply Now
+                </Link>
+              </Nav>
+            </Navbar.Collapse>
+          </Container>
+        </Navbar>
+      </header>
+
+      <main className="flex-grow-1">{children}</main>
+
+      <footer className="site-footer mt-auto pt-5 pb-4">
+        <Container>
+          <Row className="gy-4">
+            <Col md={4}>
+              <div className="footer-brand">
+                <img src={config.school.logo} alt="logo" height="50" className="mb-3" />
+                <h5>{config.school.name}</h5>
+                <p className="text-white-50">
+                  Nurturing young citizens through safe infrastructure, purposeful teaching, and deep-rooted
+                  community values.
+                </p>
+              </div>
+            </Col>
+            <Col md={4}>
+              <h6 className="text-uppercase footer-heading">Campus Highlights</h6>
+              <ul className="footer-list">
+                {(descriptionHighlights.length ? descriptionHighlights : [
+                  'Certified G+2 academic block',
+                  'Fire & water safety compliant',
+                  'Learner-friendly labs and libraries',
+                ]).slice(0, 3).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Col>
+            <Col md={4}>
+              <h6 className="text-uppercase footer-heading">Get In Touch</h6>
+              <ul className="footer-list footer-contact">
+                <li>{config.contact.address1}</li>
+                <li>{config.contact.address2}</li>
+                <li>{config.contact.address3}</li>
+                <li>
+                  Phone: <a href={`tel:${config.contact.phone}`}>{config.contact.phone}</a>
+                </li>
+                <li>
+                  Email:{' '}
+                  <a href={`mailto:${config.contact.email}`}>
+                    {config.contact.email}
+                  </a>
+                </li>
+              </ul>
+            </Col>
+          </Row>
+          <hr className="footer-divider" />
+          <div className="d-flex flex-wrap justify-content-between align-items-center text-white-50 small">
+            <span>© {new Date().getFullYear()} {config.school.name}. All rights reserved.</span>
+            <div className="d-flex gap-3">
+              <Link to="/disclosure">Compliance</Link>
+              <Link to="/contact">Contact</Link>
+            </div>
+          </div>
+        </Container>
+      </footer>
+    </div>
+  );
+};
 
 export default Layout;

@@ -1,81 +1,112 @@
 import React from 'react';
-import { Container, Row, Col, Card, Table, ListGroup } from 'react-bootstrap';
+import { Container, Row, Col, Card } from 'react-bootstrap';
 import config from '../config.json';
 
 const Disclosure: React.FC = () => {
+  const contactAddress = `${config.contact.address1}, ${config.contact.address2} ${config.contact.address3}`;
+
+  const documents = [
+    { title: 'Building Safety Certificate', href: '/assets/docs/building.pdf', meta: 'Issued Dec 2025' },
+    { title: 'Fire Safety Certificate', href: '/assets/docs/fire.pdf', meta: 'Valid for AY 2025-26' },
+    {
+      title: 'Water & Sanitation Certificate',
+      href: '/assets/docs/water_sanitisation.pdf',
+      meta: 'Potable water + restrooms',
+    },
+    { title: 'Water Test Report', href: '/assets/docs/water_test.pdf', meta: 'Lab-tested quality' },
+  ];
+
+  const essentials = [
+    { label: 'School Name', value: config.school.name },
+    { label: 'Trust', value: 'Shri. Mahendra Jha Educational and Charitable Trust' },
+    { label: 'Principal', value: 'Ankit Jha, B.Ed' },
+    { label: 'Email', value: config.contact.email },
+  ];
+
+  const compliance = [
+    'G+2 academic block certified for structural safety',
+    'Fire safety equipment serviced annually',
+    'RO-based water purification with quarterly testing',
+    'Separate sanitation facilities for different sections',
+  ];
+
   return (
-    <Container className="my-5">
-      <h2 className="text-center mb-4">Mandatory Public Disclosure</h2>
+    <Container className="my-5 disclosure-page">
+      <section className="page-hero p-4 p-md-5 mb-5">
+        <div className="page-hero__eyebrow">Transparency</div>
+        <h1 className="page-hero__title display-6">Mandatory Public Disclosure</h1>
+        <p className="page-hero__subtitle">
+          Our campus meets every safety and compliance requirement laid down by the education board and
+          local authorities. Key certificates are updated annually and made available for families.
+        </p>
+      </section>
 
-      <Row className="mb-4">
+      <Row className="gy-4 mb-5">
         <Col md={6}>
-          <Card className="mb-3 shadow-sm">
+          <Card className="card-accent h-100">
             <Card.Body>
-              <Card.Title>School Details</Card.Title>
-              <Card.Text><strong>Name:</strong> {config.school.name}</Card.Text>
-              <Card.Text><strong>Affiliation No:</strong> 123456</Card.Text>
-              <Card.Text><strong>Affiliation Validity:</strong> 2020 - 2025</Card.Text>
-              <Card.Text><strong>Principal:</strong> John Doe, M.Ed, B.Ed</Card.Text>
-              <Card.Text><strong>Address:</strong> {config.contact.address}</Card.Text>
-              <Card.Text><strong>Phone:</strong> {config.contact.phone}</Card.Text>
-              <Card.Text><strong>Email:</strong> {config.contact.email}</Card.Text>
-            </Card.Body>
-          </Card>
-
-          <Card className="mb-3 shadow-sm">
-            <Card.Body>
-              <Card.Title>Fee Structure</Card.Title>
-              <Card.Text>Annual fee: ₹50,000 | Term fee: ₹25,000 | Transport: ₹1,500/month</Card.Text>
-            </Card.Body>
-          </Card>
-
-          <Card className="mb-3 shadow-sm">
-            <Card.Body>
-              <Card.Title>Academic Calendar</Card.Title>
-              <Card.Text>Session starts: April | Summer Break: May-June | Winter Break: December</Card.Text>
+              <div className="about-badge text-uppercase">Essential Details</div>
+              <ul className="list-unstyled mt-4 mb-0">
+                {essentials.map((item) => (
+                  <li key={item.label} className="mb-3">
+                    <small className="text-uppercase text-muted">{item.label}</small>
+                    <div className="fw-semibold text-dark">{item.value}</div>
+                  </li>
+                ))}
+                <li className="mb-3">
+                  <small className="text-uppercase text-muted">Campus Address</small>
+                  <div className="fw-semibold text-dark">{contactAddress}</div>
+                </li>
+                <li>
+                  <small className="text-uppercase text-muted">Phone</small>
+                  <div className="fw-semibold text-dark">{config.contact.phone}</div>
+                </li>
+              </ul>
             </Card.Body>
           </Card>
         </Col>
 
         <Col md={6}>
-          <Card className="mb-3 shadow-sm">
+          <Card className="card-accent h-100">
             <Card.Body>
-              <Card.Title>Teaching Staff</Card.Title>
-              <Card.Text>Total Teachers: 50 | Student-Teacher Ratio: 25:1</Card.Text>
-              <Card.Text>All staff hold B.Ed or equivalent degrees.</Card.Text>
-            </Card.Body>
-          </Card>
-
-          <Card className="mb-3 shadow-sm">
-            <Card.Body>
-              <Card.Title>Infrastructure & Safety</Card.Title>
-              <Card.Text>3 Science Labs, 2 Libraries, Sports Complex</Card.Text>
-              <Card.Text>Fire & Building Safety Certified, Clean Drinking Water Available</Card.Text>
-            </Card.Body>
-          </Card>
-
-          <Card className="mb-3 shadow-sm">
-            <Card.Body>
-              <Card.Title>Activities & Facilities</Card.Title>
-              <Card.Text>Transport, Music, Art, Dance, Sports, Clubs, Field Trips</Card.Text>
+              <div className="about-badge text-uppercase">Compliance Snapshot</div>
+              <p className="mt-3 text-muted">
+                Certificates are displayed on campus notice boards and refreshed on this page after every
+                renewal.
+              </p>
+              <ul className="list-check mt-4">
+                {compliance.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </Card.Body>
           </Card>
         </Col>
       </Row>
 
-      <Card className="shadow-sm">
+      <Card className="card-accent">
         <Card.Body>
-          <Card.Title>Documents & Certificates</Card.Title>
-          <ListGroup variant="flush">
-            <ListGroup.Item action href="/assets/affiliation.pdf" target="_blank">CBSE Affiliation Certificate</ListGroup.Item>
-            <ListGroup.Item action href="/assets/society-registration.pdf" target="_blank">Society Registration Certificate</ListGroup.Item>
-            <ListGroup.Item action href="/assets/noc.pdf" target="_blank">NOC from State Government</ListGroup.Item>
-            <ListGroup.Item action href="/assets/recognition.pdf" target="_blank">Recognition Certificate</ListGroup.Item>
-            <ListGroup.Item action href="/assets/building-safety.pdf" target="_blank">Building Safety Certificate</ListGroup.Item>
-            <ListGroup.Item action href="/assets/fire-safety.pdf" target="_blank">Fire Safety Certificate</ListGroup.Item>
-            <ListGroup.Item action href="/assets/water-sanitation.pdf" target="_blank">Water and Sanitation Certificate</ListGroup.Item>
-            <ListGroup.Item action href="/assets/deo-certification.pdf" target="_blank">DEO/Self-Certification</ListGroup.Item>
-          </ListGroup>
+          <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+              <div className="about-badge text-uppercase">Documents & Certificates</div>
+              <p className="mt-2 mb-0 text-muted">View or download the latest approvals.</p>
+            </div>
+            <span className="badge-soft">Last updated: Dec 2025</span>
+          </div>
+          <div className="document-grid">
+            {documents.map((doc) => (
+              <a
+                key={doc.title}
+                className="document-card"
+                href={doc.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="document-card__title">{doc.title}</div>
+                <div className="document-card__meta">{doc.meta}</div>
+              </a>
+            ))}
+          </div>
         </Card.Body>
       </Card>
     </Container>

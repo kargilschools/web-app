@@ -1,46 +1,31 @@
-# Getting Started with Create React App
+# Kargil International School Website (Next.js)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Static Next.js App Router site exported for GitHub Pages. Content lives in `src/config.json` and `public/assets` (logos, hero image, PDFs).
 
-## Available Scripts
+## Development
+- Install deps: `npm install`
+- Run locally: `npm run dev` (http://localhost:3000)
+- Lint: `npm run lint`
+- Static build/export: `npm run build` (outputs to `out/`)
 
-In the project directory, you can run:
+## Environment
+- `NEXT_PUBLIC_SITE_URL` – full production origin (e.g., `https://<user>.github.io`). Used for canonical URLs, sitemap, and social tags.
+- `NEXT_PUBLIC_BASE_PATH` – optional subpath (e.g., `/repo-name`). Defaults to the repo name or `GITHUB_REPOSITORY` when unset; also applied as `assetPrefix` for GitHub Pages.
 
-### `npm start`
+## Deployment
+- GitHub Actions workflow: `.github/workflows/deploy.yml`
+  - Installs, builds (static export), uploads `out/`, and deploys to GitHub Pages.
+  - Set repository variables/secrets for `NEXT_PUBLIC_SITE_URL` and, if needed, `NEXT_PUBLIC_BASE_PATH`.
+- Manual: run `npm run build` and deploy the `out/` directory to your static host.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Project Structure
+- `app/` – App Router pages with per-route metadata.
+- `components/` – Shared UI (layout, hero, gallery, calendar widget).
+- `lib/` – URL helpers and metadata builder.
+- `public/assets/` – logos, hero image, and compliance PDFs.
+- `app/robots.ts` / `app/sitemap.ts` – generated robots.txt and sitemap including all primary routes.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+## SEO
+- Per-page metadata (title, description, canonical, OG/Twitter) via the Metadata API.
+- JSON-LD for the educational organization on the home page.
+- Calendar page renders static event summaries plus a client-only calendar widget for SSR safety.
